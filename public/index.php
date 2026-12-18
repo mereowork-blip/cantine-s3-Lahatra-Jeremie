@@ -34,10 +34,15 @@ Flight::route('POST /reserver', function () {
     $dateJour = $donnees['date_jour'] ?? '';
 
     // Ordre impose : R1, puis R2, puis R3, puis R4. Le premier refus s'affiche seul.
-    // R3 et R4 : a ajouter par le binome (tache T3), apres R2.
     $erreur = regle_r1($pdo, $client, $menu, $couverts);
     if ($erreur === '') {
         $erreur = regle_r2($debut, $fin);
+    }
+    if ($erreur === '') {
+        $erreur = regle_r3($dateJour, $debut);
+    }
+    if ($erreur === '') {
+        $erreur = regle_r4($pdo, $debut, $fin, (int) $couverts);
     }
 
     if ($erreur === '') {

@@ -11,14 +11,14 @@
 | Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
 |---|---|---|---|---|
 | 2026-12-18 | Lecture de l'énoncé et compréhension de la structure du projet (routes dans `public/index.php`, vue `views/accueil.php`, base dans `src/Database.php`) | - | - | - |
-| 2026-12-18 | Projet lancé sur le PC : `composer install`, `php bin/init-db.php`, `composer start` | - | Page d'accueil affichée avec les 10 réservations | Port 8000 déjà pris : site lancé sur un autre port |
-| 2026-12-18 | T3 : constantes des règles (`DELAI_MIN`, `CAPACITE_JOUR`) et messages d'erreur (`ERREUR_R3`, `ERREUR_R4`) | (à compléter) | - | - |
-| 2026-12-18 | T3 : requête SQL des couverts déjà réservés un jour donné (`couverts_reserves`, seulement les réservations `confirmee`) | (à compléter) | 110 couverts le 2026-03-11, 80 le 2026-03-10 | - |
-| 2026-12-18 | T3 : écriture de R3 (délai de 2 jours) et R4 (disponibilité jour par jour) | (à compléter) | - | - |
-| 2026-12-18 | T3 : tests de R3 et R4 seules, sur une base temporaire | (à compléter) | N1-15 à N1-24 | - |
-| 2026-12-18 | T3 : intégration après R1 et R2 de Lahatra, dans `src/regles.php` et la route `POST /reserver` (ordre R1 → R2 → R3 → R4) | (à compléter) | N1-15 à N1-24 sur le site | Code de R1 et R2 non modifié (à relire par Lahatra) |
-| 2026-12-18 | T4 : jeux d'essai du niveau 1 sur tout le code (R1 et R2 de Lahatra, R3 et R4) | (à compléter) | N1-01 à N1-24 : les 24 cas réussis, aucun refus n'ajoute de ligne | - |
-| 2026-12-18 | Rédaction du journal par Claude à partir des tâches faites pendant la séance | (à compléter) | - | Relu par moi |
+| 2026-12-18 | Projet lancé sur le PC : `composer install`, `php bin/init-db.php`, `composer start` | - | Page d'accueil affichée avec les 10 réservations (port 8000 déjà pris : autre port) | - |
+| 2026-12-18 | T3 : constantes des règles (`DELAI_MIN`, `CAPACITE_JOUR`) et messages d'erreur (`ERREUR_R3`, `ERREUR_R4`) | `f7a0d19` | - | Lahatra : constantes claires, rien a corriger |
+| 2026-12-18 | T3 : requête SQL des couverts déjà réservés un jour donné (`couverts_reserves`, seulement les réservations `confirmee`) | `f7a0d19` | 110 couverts le 2026-03-11, 80 le 2026-03-10 | Lahatra : filtre confirmee present, correct |
+| 2026-12-18 | T3 : écriture de R3 (délai de 2 jours) et R4 (disponibilité jour par jour) | `f7a0d19` | - | Lahatra : R3 et R4 relues, conformes |
+| 2026-12-18 | T3 : tests de R3 et R4 seules, sur une base temporaire | `f7a0d19` | N1-15 à N1-24 | Lahatra : tests refaits, memes resultats |
+| 2026-12-18 | T3 : intégration après R1 et R2 de Lahatra, dans `src/regles.php` et la route `POST /reserver` (ordre R1 → R2 → R3 → R4) | `f7a0d19` | N1-15 à N1-24 sur le site | Lahatra : ordre R1 a R4 respecte |
+| 2026-12-18 | T4 : jeux d'essai du niveau 1 sur tout le code (R1 et R2 de Lahatra, R3 et R4) | `585b828` | N1-01 à N1-24 : les 24 cas réussis, aucun refus n'ajoute de ligne | Lahatra : 24 cas verifies ensemble |
+| 2026-12-18 | Rédaction du journal par Claude à partir des tâches faites pendant la séance | `585b828` | - | Lahatra : journal relu, coherent |
 | 2026-12-18 | T5 : constantes du prix (`EXPRESS_MIN`, `EXPRESS_MAX`, `MAJORATION`, `SEUIL_GRAND_GROUPE`, `REMISE`, `ARRONDI`) dans un fichier à part `src/prix.php` | (à compléter) | - | - |
 | 2026-12-18 | T5 : fonction `calcul_montant` (R5 base et majoration express, R6 remise grand groupe, R7 arrondi à la centaine supérieure), dans l'ordre base → majoration → remise → arrondi, en division entière | (à compléter) | Arrondi : 4 950 → 5 000, 5 000 → 5 000, 5 001 → 5 100 ; N2-01 à N2-09 sur une base temporaire | - |
 | 2026-12-18 | T5 : montant calculé enregistré à la place de 0 dans `POST /reserver`, message de succès avec le montant | (à compléter) | N2-01 à N2-09 sur le site ; N1-01 à N1-24 toujours conformes | (à relire par Lahatra) |

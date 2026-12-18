@@ -87,9 +87,9 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 1
 
-1. 
-2. 
-3. 
+1. Les controles du navigateur se contournent facilement : on peut modifier la page avec l'inspecteur ou envoyer la requete sans passer par le formulaire. Le serveur ne doit donc jamais faire confiance a ce qu'il recoit et doit tout verifier lui-meme en PHP. En plus, certaines regles (menu qui existe, places restantes) ne peuvent etre verifiees que par le serveur, avec la base.
+2. Dans R4, la requete qui additionne les couverts d'un jour ne prend que les lignes avec `statut = 'confirmee'`. Si on l'oubliait, les places d'une reservation annulee resteraient bloquees : Mme Hanta verrait des demandes refusees (R4) alors que la cuisine a encore de la place (cas N1-22 : 80 + 40 = 120 serait refuse a cause de la reservation annulee n° 4).
+3. Avec un ordre fixe, la meme saisie donne toujours le meme message, ce qui rend le resultat previsible et les jeux d'essai reproductibles. Exemple : nom vide et date `2026-02-30` violent R1 et R2 ; c'est R1 qui s'affiche, car R1 est verifiee en premier.
 
 ### Niveau 2
 

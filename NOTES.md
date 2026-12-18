@@ -4,11 +4,10 @@
 
 | | Nom et prénom | Numéro d'étudiant | Identifiant GitHub ou GitLab |
 |---|---|---|---|
-| Étudiant A | | ETU | |
-| Étudiant B | | ETU | |
+| Étudiant A | | ETU004915 | mereowork-blip  |
+| Étudiant B | | ETU004750 | jeremie00-web |
 
-Adresse du dépôt public : 
-
+Adresse du dépôt public : https://github.com/mereowork-blip/cantine-s3-Lahatra-Jeremie.git
 ---
 
 ## Aide-mémoire

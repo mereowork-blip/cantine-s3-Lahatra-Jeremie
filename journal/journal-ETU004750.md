@@ -22,6 +22,7 @@
 | 2026-12-18 | T5 : constantes du prix (`EXPRESS_MIN`, `EXPRESS_MAX`, `MAJORATION`, `SEUIL_GRAND_GROUPE`, `REMISE`, `ARRONDI`) dans un fichier à part `src/prix.php` | (à compléter) | - | - |
 | 2026-12-18 | T5 : fonction `calcul_montant` (R5 base et majoration express, R6 remise grand groupe, R7 arrondi à la centaine supérieure), dans l'ordre base → majoration → remise → arrondi, en division entière | (à compléter) | Arrondi : 4 950 → 5 000, 5 000 → 5 000, 5 001 → 5 100 ; N2-01 à N2-09 sur une base temporaire | - |
 | 2026-12-18 | T5 : montant calculé enregistré à la place de 0 dans `POST /reserver`, message de succès avec le montant | (à compléter) | N2-01 à N2-09 sur le site ; N1-01 à N1-24 toujours conformes | (à relire par Lahatra) |
+| 2026-12-18 | T7 : tester l'annulation R8 de Lahatra | (à compléter) | N2-10 à N2-19 : les 10 cas réussis. Une annulation libère bien des places. N1-01 à N1-24 et N2-01 à N2-09 toujours bons | - |
 
 ## Difficultés rencontrées
 

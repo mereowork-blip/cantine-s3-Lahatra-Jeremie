@@ -93,6 +93,6 @@ Cherchez une méthode avec `intdiv` ou avec `%` (le reste de la division), puis 
 
 ### Niveau 2
 
-1. 
-2. 
-3. 
+1. En PHP, `0.1 + 0.2 == 0.3` donne faux : les nombres a virgule sont stockes en binaire et 0.1 ou 0.2 ne tombent pas juste, il reste une toute petite erreur. Pour de l'argent, ces erreurs s'accumulent. Avec des entiers (Ariary) et `intdiv`, les calculs sont exacts.
+2. Avec un `DELETE`, on perdrait par exemple la date d'annulation et le montant rembourse, et aussi le montant d'origine ou le nom du client : on ne saurait plus rien de cette reservation. Avec `statut = 'annulee'`, la ligne reste visible et la comptabilite garde tout.
+3. Avec une date du jour en parametre, un test donne toujours le meme resultat, quel que soit le jour ou on le lance. On peut aussi tester n'importe quelle situation (par exemple 2026-03-02) sans attendre ni changer l'heure de l'ordinateur.

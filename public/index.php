@@ -7,6 +7,7 @@ require __DIR__ . '/../vendor/autoload.php';
 use App\Database;
 require __DIR__ . '/../src/regles.php';
 require __DIR__ . '/../src/prix.php';
+require __DIR__ . '/../src/annulation.php';
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -86,7 +87,46 @@ Flight::route('POST /reserver', function () {
 });
 
 Flight::route('POST /annuler/@id', function (string $id) {
-    // $id vient de l'adresse : /annuler/6 donne '6'
+    $pdo = Database::connexion();
+    $don = Flight::request()->data->getData();
+    $dat_j = $don['date_jour'] ?? '';
+
+    $reserv = trouver_reservation($pdo, $id);
+    $erreur = regle_r8($reserv, $dat_j);
+
+    if ($erreur === '') {
+        $a = new DateTime($dat_j);
+        $b = new DateTime($reserv['date_debut']);
+        $ecart = (int) $a->diff($b)->format('%r%a');
+        $pct = pourcentage_remboursement($ecart);
+        $remb = intdiv((int) $reserv['montant'] * $pct, 100);
+
+        $st = $pdo->prepare(
+            "UPDATE reservations
+             SET statut = 'annulee', date_annulation = :dat_j, remboursement = :remb
+             WHERE id = :id"
+        );
+        $st->execute([
+            ':dat_j' => $dat_j,
+            ':remb' => $remb,
+            ':id' => $id,
+        ]);
+        $message = 'Reservation n° ' . $id . ' annulee. Remboursement : '
+            . number_format($remb, 0, '', ' ') . ' Ar (' . $pct . ' %).';
+        $type = 'succes';
+    } else {
+        $message = $erreur;
+        $type = 'erreur';
+    }
+
+    Flight::render('accueil', [
+        'reservations' => $pdo->query('SELECT * FROM reservations ORDER BY date_debut, id')->fetchAll(),
+        'menus' => $pdo->query('SELECT code, libelle, prix FROM menus ORDER BY prix')->fetchAll(),
+        'message' => $message,
+        'type' => $type,
+        'saisie' => [],
+        'dateJour' => $dat_j,
+    ]);
 });
 
 // Vos routes sont à ajouter ici, avant Flight::start() (voir ENONCE.md).

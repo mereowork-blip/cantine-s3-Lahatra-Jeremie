@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use App\Database;
 require __DIR__ . '/../src/regles.php';
+require __DIR__ . '/../src/prix.php';
 
 Flight::set('flight.views.path', __DIR__ . '/../views');
 
@@ -46,10 +47,10 @@ Flight::route('POST /reserver', function () {
     }
 
     if ($erreur === '') {
-        // Montant 0 pour l'instant : le prix arrive au niveau 2.
+        $montant = calcul_montant($pdo, $menu, (int) $couverts, $debut, $fin, $dateJour);
         $st = $pdo->prepare(
             "INSERT INTO reservations (client, menu, couverts, date_debut, date_fin, montant, statut, date_reservation)
-             VALUES (:client, :menu, :couverts, :debut, :fin, 0, 'confirmee', :dateJour)"
+             VALUES (:client, :menu, :couverts, :debut, :fin, :montant, 'confirmee', :dateJour)"
         );
         $st->execute([
             ':client' => $client,
@@ -57,9 +58,10 @@ Flight::route('POST /reserver', function () {
             ':couverts' => (int) $couverts,
             ':debut' => $debut,
             ':fin' => $fin,
+            ':montant' => $montant,
             ':dateJour' => $dateJour,
         ]);
-        $message = 'Reservation enregistree.';
+        $message = 'Reservation enregistree. Montant : ' . number_format($montant, 0, '', ' ') . ' Ar.';
         $type = 'succes';
         $saisie = [];
     } else {

@@ -19,12 +19,16 @@
 | 2026-12-18 | T3 : intégration après R1 et R2 de Lahatra, dans `src/regles.php` et la route `POST /reserver` (ordre R1 → R2 → R3 → R4) | (à compléter) | N1-15 à N1-24 sur le site | Code de R1 et R2 non modifié (à relire par Lahatra) |
 | 2026-12-18 | T4 : jeux d'essai du niveau 1 sur tout le code (R1 et R2 de Lahatra, R3 et R4) | (à compléter) | N1-01 à N1-24 : les 24 cas réussis, aucun refus n'ajoute de ligne | - |
 | 2026-12-18 | Rédaction du journal par Claude à partir des tâches faites pendant la séance | (à compléter) | - | Relu par moi |
+| 2026-12-18 | T5 : constantes du prix (`EXPRESS_MIN`, `EXPRESS_MAX`, `MAJORATION`, `SEUIL_GRAND_GROUPE`, `REMISE`, `ARRONDI`) dans un fichier à part `src/prix.php` | (à compléter) | - | - |
+| 2026-12-18 | T5 : fonction `calcul_montant` (R5 base et majoration express, R6 remise grand groupe, R7 arrondi à la centaine supérieure), dans l'ordre base → majoration → remise → arrondi, en division entière | (à compléter) | Arrondi : 4 950 → 5 000, 5 000 → 5 000, 5 001 → 5 100 ; N2-01 à N2-09 sur une base temporaire | - |
+| 2026-12-18 | T5 : montant calculé enregistré à la place de 0 dans `POST /reserver`, message de succès avec le montant | (à compléter) | N2-01 à N2-09 sur le site ; N1-01 à N1-24 toujours conformes | (à relire par Lahatra) |
 
 ## Difficultés rencontrées
 
 - **Même nom de fichier.** Mon `src/regles.php` (R3 et R4) a été remplacé par celui de Lahatra (R1 et R2). Solution : ajouter R3 et R4 à la suite de son fichier, dans son style (`regle_r3`, `regle_r4`, `''` si tout va bien).
 - **`git pull` refusé.** Les deux histoires Git n'avaient pas de lien. Solution : pull avec `--allow-unrelated-histories`.
 - **Port 8000 occupé.** Solution : lancer le serveur sur un autre port.
+- **Arrondi à la centaine supérieure.** Un `intdiv($montant, 100) * 100` arrondit vers le bas (4 950 donnerait 4 900). Solution : `intdiv($montant + 99, 100) * 100`, vérifié sur 4 950, 5 000 et 5 001.
 
 ## Apprentissages
 

@@ -1,0 +1,31 @@
+# Journal de travail : ETU004750
+
+- **Nom et prénom** : LAIHAMBANA Andrianambinintsa Jeremie
+- **Numéro d'étudiant** : ETU004750
+- **Rôle dans le binôme** : B
+- **Dépôt** : https://github.com/mereowork-blip/cantine-s3-Lahatra-Jeremie.git
+- **Binôme** : Lahatra (ETU004915)
+
+## Journal des tâches
+
+| Date | Tâche | Hash du commit | Jeux d'essai vérifiés (numéros) | Relecture croisée (qui a relu, remarque) |
+|---|---|---|---|---|
+| 2026-12-18 | Lecture de l'énoncé et compréhension de la structure du projet (routes dans `public/index.php`, vue `views/accueil.php`, base dans `src/Database.php`) | - | - | - |
+| 2026-12-18 | Projet lancé sur le PC : `composer install`, `php bin/init-db.php`, `composer start` | - | Page d'accueil affichée avec les 10 réservations | Port 8000 déjà pris : site lancé sur un autre port |
+| 2026-12-18 | T3 : constantes des règles (`DELAI_MIN`, `CAPACITE_JOUR`) et messages d'erreur (`ERREUR_R3`, `ERREUR_R4`) | (à compléter) | - | - |
+| 2026-12-18 | T3 : requête SQL des couverts déjà réservés un jour donné (`couverts_reserves`, seulement les réservations `confirmee`) | (à compléter) | 110 couverts le 2026-03-11, 80 le 2026-03-10 | - |
+| 2026-12-18 | T3 : écriture de R3 (délai de 2 jours) et R4 (disponibilité jour par jour) | (à compléter) | - | - |
+| 2026-12-18 | T3 : tests de R3 et R4 seules, sur une base temporaire | (à compléter) | N1-15 à N1-24 | - |
+| 2026-12-18 | T3 : intégration après R1 et R2 de Lahatra, dans `src/regles.php` et la route `POST /reserver` (ordre R1 → R2 → R3 → R4) | (à compléter) | N1-15 à N1-24 sur le site | Code de R1 et R2 non modifié (à relire par Lahatra) |
+| 2026-12-18 | T4 : jeux d'essai du niveau 1 sur tout le code (R1 et R2 de Lahatra, R3 et R4) | (à compléter) | N1-01 à N1-24 : les 24 cas réussis, aucun refus n'ajoute de ligne | - |
+| 2026-12-18 | Rédaction du journal par Claude à partir des tâches faites pendant la séance | (à compléter) | - | Relu par moi |
+
+## Difficultés rencontrées
+
+- **Même nom de fichier.** Mon `src/regles.php` (R3 et R4) a été remplacé par celui de Lahatra (R1 et R2). Solution : ajouter R3 et R4 à la suite de son fichier, dans son style (`regle_r3`, `regle_r4`, `''` si tout va bien).
+- **`git pull` refusé.** Les deux histoires Git n'avaient pas de lien. Solution : pull avec `--allow-unrelated-histories`.
+- **Port 8000 occupé.** Solution : lancer le serveur sur un autre port.
+
+## Apprentissages
+
+Une règle qui compte des places doit filtrer sur `statut = 'confirmee'`, sinon les annulations bloquent des places (cas N1-22). Il faut aussi se mettre d'accord sur les noms de fichiers avant de coder chacun de son côté.
